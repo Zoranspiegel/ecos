@@ -43,9 +43,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       height?: number;
     }
     const newImage: NewImage = {};
-    const public_id = image.name.split('.').slice(0,-1).join('.');
 
     if (image) {
+      const public_id = image.name.split(".").slice(0, -1).join(".");
       try {
         const result = await cloudinary.uploader.upload(image.file, {
           public_id,
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const newPostRes = await client.query(
       `INSERT INTO PUBLIC.posts (content, user_id) VALUES ($1, $2)
       RETURNING *`,
-      [content.normalize("NFC"), id]
+      [content.normalize("NFC"), id],
     );
 
     if (!newPostRes.rowCount) {
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       await client.query(
         `INSERT INTO PUBLIC.images (post_id, url, width, height)
         VALUES ($1, $2, $3, $4)`,
-        [newPostRes.rows[0].id, newImage.url, newImage.width, newImage.height]
+        [newPostRes.rows[0].id, newImage.url, newImage.width, newImage.height],
       );
     }
 
@@ -96,9 +96,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (image) {
       await cloudinary.uploader.destroy(`Ecos/Images/${image.name}`);
     }
-    return NextResponse.json(
-      { error: "Internal Server Error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
